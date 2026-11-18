@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="pb4a7-at8-path-analysis_files/libs/clipboard/clipboard.min.js"></script>
+<script src="pb4a7-at8-path-analysis_files/libs/quarto-html/tabby.min.js"></script>
+<script src="pb4a7-at8-path-analysis_files/libs/quarto-html/popper.min.js"></script>
+<script src="pb4a7-at8-path-analysis_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="pb4a7-at8-path-analysis_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="pb4a7-at8-path-analysis_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="pb4a7-at8-path-analysis_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="pb4a7-at8-path-analysis_files/libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
+<link href="pb4a7-at8-path-analysis_files/libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
+
+  <meta name="author" content="Thomas Curran">
+  <title>Autumn Term Week 8: Path analysis</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="pb4a7-at8-path-analysis_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="pb4a7-at8-path-analysis_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="pb4a7-at8-path-analysis_files/libs/revealjs/dist/theme/quarto-f6a142e4b27c06a70ac65b81bd997f89.css">
+  <link href="pb4a7-at8-path-analysis_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="pb4a7-at8-path-analysis_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="pb4a7-at8-path-analysis_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="pb4a7-at8-path-analysis_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <script type="module" src="pb4a7-at8-path-analysis_files/libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+  <link href="pb4a7-at8-path-analysis_files/libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">Autumn Term Week 8<br>Path analysis</h1>
+  <p class="subtitle">PB4A7 · 2026-27</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Thomas Curran
+</div>
+</div>
+</div>
+
+</section>
+<section id="learning-outcomes" class="slide level2">
+<h2>Learning outcomes</h2>
+<p>By the end of today you should be able to:</p>
+<ol type="1">
+<li>Explain <strong>just identified</strong> and <strong>over identified</strong> path models</li>
+<li>Fit a <strong>mediation</strong> path model in <strong>lavaan</strong>, with a bootstrapped indirect effect</li>
+<li>Judge a model’s <strong>fit</strong> with CFI, TLI, RMSEA and SRMR</li>
+</ol>
+<aside class="notes">
+<p>From Tom’s AT8 workshop notebook, PB4A7/AT8/Workshop/AT8_worksheet.Rmd (the non-v2 version; PB4A7_AT8_worksheet_v2.Rmd fixes typos and a few slips, carried over here and noted where they matter). Tom: “Path analysis sounds scary at first. But it is just a extension of linear regression, so we know the underlying math already!” The focus is path models as a series of regressions in lavaan, with indirect effects bootstrapped: “We are armed with knowledge of the GLM, indirect effects, and bootstrapping, so we are well placed to tackle this topic!”</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="before-you-start-install-the-packages" class="slide level2">
+<h2>Before you start: install the packages</h2>
+<p>Installed <strong>once</strong>, in the console:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"OpenMx"</span>, <span class="st">"lavaan"</span>, <span class="st">"semPlot"</span>, <span class="st">"tidyverse"</span>,</span>
+<span id="cb1-3"><a href="" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"mice"</span>, <span class="st">"MoEClust"</span>, <span class="st">"mediation"</span>, <span class="st">"Hmisc"</span>,</span>
+<span id="cb1-4"><a href="" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"performance"</span>))</span>
+<span id="cb1-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong>lavaan</strong> fits the path models; <strong>semPlot</strong> draws them</li>
+<li><strong>mediation</strong>, <strong>Hmisc</strong> and <strong>performance</strong> you have met before</li>
+</ul>
+<aside class="notes">
+<p>The notebook installs each package on its own line; same packages here in one call. OpenMx, mice and MoEClust are installed and loaded in the notebook but not used in today’s code (v2 drops MoEClust). performance’s plots also need see and patchwork, installed in AT7. The notebook’s chunk header is {r EVAL = F}: chunk options are case-sensitive, so EVAL = F does nothing and knitting the notebook would reinstall every package; it should be eval = FALSE.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="then-load-them" class="slide level2">
+<h2>Then load them</h2>
+<p>Loaded <strong>every time</strong> you start R:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb2-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"OpenMx"</span>)</span>
+<span id="cb2-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"lavaan"</span>)</span>
+<span id="cb2-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"semPlot"</span>)</span>
+<span id="cb2-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"tidyverse"</span>)</span>
+<span id="cb2-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"mice"</span>)</span>
+<span id="cb2-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"MoEClust"</span>)</span>
+<span id="cb2-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"performance"</span>)</span>
+<span id="cb2-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"mediation"</span>)</span>
+<span id="cb2-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(<span class="st">"Hmisc"</span>)</span>
+<span id="cb2-11"><a href="" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<aside class="notes">
+<p>The notebook’s library() block, in its order. Same EVAL = F slip in the chunk header. In the browser the deck loads only what today’s code uses (next live slide).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section>
+<section id="what-is-path-analysis" class="title-slide slide level1 center">
+<h1>What is path analysis?</h1>
+
+</section>
+<section id="regression-with-several-outcomes" class="slide level2">
+<h2>Regression with several outcomes</h2>
+<ul>
+<li>An <strong>extension of linear regression</strong>: we know the maths already</li>
+<li>Several observed variables can be <strong>outcomes</strong>: a multivariate analysis</li>
+<li>We specify <strong>every path</strong> we think is there, and leave the rest <strong>out</strong></li>
+</ul>
+<aside class="notes">
+<p>Tom: “An extension where multiple observed variables can be considered as ‘outcomes’, rather than just one as is the case in the GLM.” We can apply parsimony (leave redundant paths out) and judge the fit of over identified models. Path analysis forces us to specify the relationships we think are operating among all the variables: causal mechanisms with direct and indirect effects. Last year we tested mediation with separate regressions for the a, b, c and c’ paths; path analysis tests them simultaneously and can omit paths we think are redundant (e.g.&nbsp;the direct effect).</p>
+<p>Like regression, path analysis evaluates causal hypotheses but cannot determine causality: “It clarifies correlation and indicates the adequacy of a theoretical model, but does not prove direction or causation.” Draw an input path diagram (hypothesised relationships) first, and an output path diagram (estimated relationships) after.</p>
+<p>Typo in the original: “relationships with think are operating” (v2: “we think”).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="six-assumptions" class="slide level2">
+<h2>Six assumptions</h2>
+<ol type="1">
+<li>Causes run <strong>one way</strong>: no two variables cause each other</li>
+<li>A clear <strong>time order</strong>: causes come before effects</li>
+<li><strong>Linear</strong> relationships, no interactions</li>
+<li>Residuals: <strong>independent</strong>, <strong>normal</strong>, <strong>equal variances</strong></li>
+<li><strong>Valid and reliable</strong> measures</li>
+<li>The model includes <strong>all relevant influences</strong></li>
+</ol>
+<aside class="notes">
+<p>Tom’s six assumptions, some shared with the GLM. (5) We can account for invalidity and unreliability in structural equation modelling, but not in path analysis. (6) “All models are wrong, but how wrong is yours?”</p>
+<p>Correction (from v2): the notebook’s point 4 says residuals aren’t correlated “with predictor variables (independence) or each other (normality)”. Residuals uncorrelated with each other is also independence; normality means they are normally distributed. v2: residuals “aren’t correlated with predictor variables or with each other (independence), are normally distributed (normality), and have constant variance across values of your predictor variables (equality of variance)”.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="two-kinds-of-model" class="slide level2">
+<h2>Two kinds of model</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Over identified:</strong> paths missing, so degrees of freedom</p>
+<p><img data-src="images/pb4a7-at8-path-analysis-over.jpg" style="width:85.0%" alt="Path diagram: x predicts m (path a) and y (path b); there is no path between m and y."></p>
+</div><div class="column" style="width:50%;">
+<p><strong>Just identified:</strong> every path, so no degrees of freedom</p>
+<p><img data-src="images/pb4a7-at8-path-analysis-just.jpg" style="width:85.0%" alt="Path diagram: x predicts m and y, and m predicts y; all three paths present."></p>
+</div></div>
+<aside class="notes">
+<p>Diagrams from the notebook (downloaded from postimg.cc into decks/images). Multiple regression models are just identified: you can run them as a path model but you’ll get the same answer. We ran a just identified mediation model before reading week. “The point of running an over identified path model - or any structural equation model for that matter - is to be able to be wrong.”</p>
+<p>Correction (from v2): the notebook says “If a model is over identified, then it has more than one solution, all of which are equally good.” That describes an under identified model.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="being-able-to-be-wrong" class="slide level2">
+<h2>Being able to be wrong</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Equations</th>
+<th>Unknowns</th>
+<th>Model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>x = 5</td>
+<td>1</td>
+<td>just identified: right, but <strong>can’t be wrong</strong></td>
+</tr>
+<tr class="even">
+<td>x + y = 5</td>
+<td>2</td>
+<td>under identified: <strong>many</strong> equally good answers</td>
+</tr>
+<tr class="odd">
+<td>x + y = 5, x − y = 1</td>
+<td>2</td>
+<td>just identified</td>
+</tr>
+<tr class="even">
+<td>… and 2x + 2y = 6</td>
+<td>2</td>
+<td>over identified: <strong>can be wrong</strong> (and is)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Like the <strong>right to be sued</strong>: being able to be wrong is what earns trust</li>
+</ul>
+<aside class="notes">
+<p>Tom’s equations. A just identified model replicates the covariance matrix perfectly: no way it can be wrong. With three equations and two unknowns the set can be wrong, and is (x = 3, y = 2 gives 2x + 2y = 10, not 6); change the 6 and it could be correct and still over identified. “So we want over identified models, because they provide a single solution that can possibly be wrong.”</p>
+<p>The sued analogy: “The ability to be sued, however, means that people can trust you with things because they can sue you if you screw up. You can rent a car, get a bank account, sign a contract, get a credit card. People who can’t be sued, like children, can’t do those things.” If you’re right, it’s better evidence for your theory, because you could have been wrong; if wrong, the theory needs refinement. “Path analysis is all about theory testing and the ability to be wrong is central to that goal.”</p>
+<p>Correction (from v2): the notebook calls x + y = 5 “over identified”. Two unknowns and one equation is under identified.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="todays-data" class="title-slide slide level1 center">
+<h1>Today’s data</h1>
+
+</section>
+<section id="burnout-in-a-call-centre" class="slide level2">
+<h2>Burnout in a call centre</h2>
+<p>Why were employees exhausted? Three scales, each averaged over its items:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Measures</th>
+<th>Items</th>
+<th>Scale</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Control</code></td>
+<td>manager psychological control (CMBS)</td>
+<td>4</td>
+<td>1 to 7</td>
+</tr>
+<tr class="even">
+<td><code>Disconnection</code></td>
+<td>disconnection at work (PDS)</td>
+<td>12</td>
+<td>1 to 7</td>
+</tr>
+<tr class="odd">
+<td><code>Exhaustion</code></td>
+<td>exhaustion (WBQ subscale)</td>
+<td>5</td>
+<td>1 to 5</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>From the notebook. Controlling Manager Behavior Scale (Bartholomew et al., 2010): “my manager pays me less attention if I have displeased them”. Psychological Disconnection Scale (Bartholomew et al., 2011): “I feel others at work can be dismissive of me”. Work Burnout Questionnaire, exhaustion subscale: “I feel physically worn out at work”.</p>
+<p>Corrections: (1) the notebook says the exhaustion items run “from 1 (almost never) to 7 (almost always)” on a 5-point scale; it is 1 to 5 (v2), and the data range is 1 to 4.6. (2) The notebook says 213 employees; this workshop file has 212 (v2: “after one outlier was removed”); 101 female, 111 male. This is a different employee.csv from AT5’s (that one has 213 rows and Age), so the deck stores it as data/employee-at8.csv. (3) For Tom: the WBQ citation reads “Masasch” (Maslach?).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="todays-live-data" class="slide level2">
+<h2>Today’s live data</h2>
+<div>
+<div id="webr-1" class="exercise-cell">
+
+</div>
+<script type="webr-1-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShyZWFkcilcbmxpYnJhcnkobGF2YWFuKVxuZW1wbG95ZWUgPC0gcmVhZF9jc3YoXCJkYXRhL2VtcGxveWVlLWF0OC5jc3ZcIixcbiAgICAgICAgICAgICAgICAgICAgIHNob3dfY29sX3R5cGVzID0gRkFMU0UpXG5oZWFkKGVtcGxveWVlLCAzKSJ9
+</script>
+</div>
+<ul>
+<li>We test whether <strong>disconnection</strong> mediates <strong>control → exhaustion</strong></li>
+</ul>
+<aside class="notes">
+<p>In RStudio students import employee.csv from the AT8 Workshop folder. Corrections: the notebook’s read_csv() path points to PB230/LT2/Workshop on another computer (C:/Users/CURRANT/…), and its prose says to go to “the LT2 folder”; it is the AT8 folder (v2 reads “employee.csv”). The workshop file’s first column is an unnamed row number, which makes read_csv() print a “New names” message; the deck’s copy drops that column and is otherwise identical. The notebook prints the whole data frame; head() shows three rows.</p>
+<p>Tom: “there is nothing new here as regards the underlying analytic framework. It’s just regression!”</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-research-question" class="slide level2">
+<h2>The research question</h2>
+
+<img data-src="images/pb4a7-at8-path-analysis-justmodelsch.png" style="width:45.0%" alt="Path diagram: Control predicts Disconnection (a) and Exhaustion (c); Disconnection predicts Exhaustion (b)." class="r-stretch"><ul>
+<li><strong>RQ:</strong> is the control–exhaustion relationship mediated by disconnection?</li>
+<li><strong>H0:</strong> the indirect effect through disconnection is zero</li>
+</ul>
+<aside class="notes">
+<p>Tom: “we think that controlling behavior by managers contributes to exhaustion BECAUSE those behaviors foster a sense of disconnection at work.” A classic case of mediation. Recall: direct, total and indirect effects; the indirect effect, the product of the a and b coefficients, is the focal effect. We could leave the direct and total effects out and test only the indirect effect: impossible with multiple regression (no degrees of freedom), possible with path analysis. Typo in the original: “BECUASE”.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="check-the-assumptions-first" class="slide level2">
+<h2>Check the assumptions first</h2>
+<div>
+<div id="webr-2" class="exercise-cell">
+
+</div>
+<script type="webr-2-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImZpZy1oZWlnaHQiOjQuMSwiZmlnLXdpZHRoIjo5fSwiY29kZSI6ImxpYnJhcnkocGVyZm9ybWFuY2UpXG5saW5lYXIubW9kZWwgPC0gbG0oRXhoYXVzdGlvbiB+IENvbnRyb2wgKyBEaXNjb25uZWN0aW9uLFxuICAgICAgICAgICAgICAgICAgIGRhdGEgPSBlbXBsb3llZSlcbmNoZWNrX21vZGVsKGxpbmVhci5tb2RlbCwgYmFzZV9zaXplID0gOCxcbiAgICAgICAgICAgIGNoZWNrID0gYyhcImxpbmVhcml0eVwiLCBcImhvbW9nZW5laXR5XCIsIFwicXFcIiwgXCJvdXRsaWVyc1wiKSkifQ==
+</script>
+</div>
+<aside class="notes">
+<p>“Now lets quickly check the visuals for the model assumptions using the performance function we saw last week.” Tom: “Looks pretty good to me! Let’s crack onward.”</p>
+<p>Change: the notebook calls check_model(linear.model) with no options, which draws six panels (with collinearity, for two predictors) that are squashed flat on a slide. As in the AT7 deck, the deck shows the four checks from last week in a 2 by 2 grid with base_size = 8. Plain check_model(linear.model) works the same in RStudio.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="correlations-the-baseline" class="slide level2">
+<h2>Correlations: the baseline</h2>
+<div>
+<div id="webr-3" class="exercise-cell">
+
+</div>
+<script type="webr-3-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShIbWlzYylcbnJjIDwtIHJjb3JyKGFzLm1hdHJpeChlbXBsb3llZVssIGMoXCJDb250cm9sXCIsIFwiRGlzY29ubmVjdGlvblwiLFxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBcIkV4aGF1c3Rpb25cIildKSwgdHlwZSA9IFwicGVhcnNvblwiKVxucm91bmQocmMkciwgMilcbnJvdW5kKHJjJFAsIDMpIn0=
+</script>
+</div>
+<ul>
+<li>All <strong>positive</strong> and significant: the model must <strong>reproduce</strong> them</li>
+</ul>
+<aside class="notes">
+<p>Tom: the correlation matrix “is the baseline to which our hypothesized models are compared. The central question is: how well does our model’s correlation matrix approximate the actual correlation matrix?” Path analysis is “covariance modelling”: R builds the correlation (covariance) matrix and the fit is based on it plus the sample size, with Wright’s tracing rules. Just identified models reproduce the matrix perfectly; over identified models leave some discrepancy.</p>
+<p>Checked: r(Control, Disconnection) = .37, r(Control, Exhaustion) = .18 (p = .009), r(Disconnection, Exhaustion) = .29; n = 212.</p>
+<p>Correction: the notebook passes type = “pearson” inside as.matrix() (rcorr(as.matrix(…, type = “pearson”))), where it does nothing; it belongs to rcorr(). Pearson is rcorr()’s default, so the result is the same. The deck saves the result and prints the r and p matrices ($r, $P) rather than the whole printout, to fit the slide.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="path-models-in-lavaan" class="title-slide slide level1 center">
+<h1>Path models in lavaan</h1>
+
+</section>
+<section id="the-lavaan-model-syntax" class="slide level2">
+<h2>The lavaan model syntax</h2>
+<p>A path model is a <strong>set of regressions</strong>, written as text:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-2"><a href="" aria-hidden="true" tabindex="-1"></a>mediation.model <span class="ot">&lt;-</span> <span class="st">"</span></span>
+<span id="cb3-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">  y ~ x + m</span></span>
+<span id="cb3-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">  m ~ x</span></span>
+<span id="cb3-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="st">"</span></span>
+<span id="cb3-6"><a href="" aria-hidden="true" tabindex="-1"></a>mediation.fit <span class="ot">&lt;-</span> <span class="fu">sem</span>(mediation.model, <span class="at">data =</span> dat)</span>
+<span id="cb3-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><code>~</code> means <strong>“is predicted by”</strong>; predictors joined with <code>+</code></li>
+<li>The model goes in <strong>quotes</strong>: select the whole block before running it</li>
+<li><code>sem()</code> fits it (structural equation modelling)</li>
+</ul>
+<aside class="notes">
+<p>A generic example (x, y, m and dat are placeholders, so this is display only; the notebook runs it as a live chunk, where sem() fails because dat does not exist). y is predicted by x and m, and x predicts m: a mediation model. Tom: “RStudio can sometimes gets confused and only runs some of the lines, leading to errors. The simplest solution is to select the entire block explicitly and run that.” Full syntax guide: https://lavaan.ugent.be/tutorial/syntax1.html</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-just-identified-model" class="slide level2">
+<h2>The just identified model</h2>
+<div>
+<div id="webr-4" class="exercise-cell">
+
+</div>
+<script type="webr-4-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibWVkLm1vZGVsIDwtIFwiXG4jIHRoZSBjIGFuZCBiIHBhdGhzXG4gIEV4aGF1c3Rpb24gfiBjICogQ29udHJvbCArIGIgKiBEaXNjb25uZWN0aW9uXG4jIHRoZSBhIHBhdGhcbiAgRGlzY29ubmVjdGlvbiB+IGEgKiBDb250cm9sXG4jIGluZGlyZWN0IGFuZCB0b3RhbCBlZmZlY3RzXG4gIGFiIDo9IGEqYlxuICB0b3RhbCA6PSBhYiArIGNcblwiIn0=
+</script>
+</div>
+<ul>
+<li><code>c *</code> <strong>labels</strong> a path; <code>:=</code> <strong>defines</strong> a new parameter from labels</li>
+</ul>
+<aside class="notes">
+<p>All possible paths: it mimics the regression approach from last year. Tom’s three notes: label coefficients a, b and c with the asterisk; “:=” defines a new parameter such as the indirect effect ab (a multiplied by b); total is the indirect plus the direct effect.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="fit-it-with-bootstrapped-ses" class="slide level2">
+<h2>Fit it, with bootstrapped SEs</h2>
+<div>
+<div id="webr-5" class="exercise-cell">
+
+</div>
+<script type="webr-5-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoic2V0LnNlZWQoMjAyNilcbmp1c3QubW9kZWwgPC0gc2VtKG1lZC5tb2RlbCwgZGF0YSA9IGVtcGxveWVlLFxuICAgICAgICAgICAgICAgICAgc2UgPSBcImJvb3RzdHJhcFwiLCBib290c3RyYXAgPSAxMDApXG5maXRNZWFzdXJlcyhqdXN0Lm1vZGVsLCBjKFwiY2hpc3FcIiwgXCJkZlwiLCBcImNmaVwiLCBcInRsaVwiLFxuICAgICAgICAgICAgICAgICAgICAgICAgICBcInJtc2VhXCIsIFwic3JtclwiKSkifQ==
+</script>
+</div>
+<ul>
+<li><strong>0 df</strong>: the fit is perfect (CFI = TLI = 1, RMSEA = SRMR = 0)</li>
+<li><code>bootstrap = 100</code> to be quick; use <strong>5,000</strong> for real</li>
+</ul>
+<aside class="notes">
+<p>lavaan estimates by maximum likelihood; Tom suggests bootstrapped standard errors too, which behave just as in linear regression. Tom: “we will set it to 5,000, as we normally do”, but the code uses 100, so the deck says 100 here and 5,000 for a paper. set.seed() added so the bootstrap results match the handout.</p>
+<p>The notebook then runs summary(just.model, fit.measures = TRUE, standardized = TRUE, ci = TRUE): ci = TRUE for confidence intervals, standardized = TRUE for standardised estimates, fit.measures = TRUE for fit indices. The full summary runs to several screens, so the deck pulls out the fit indices here and the paths on the next slide (kit rule: no full summary()). Students should still run summary() in RStudio.</p>
+<p>For a just identified model the fit “will be perfect”. “Although little use here, these fit indexes will become very useful later on as we remove paths from the model.”</p>
+<p>Note on the notebook’s prose: it says lavaan uses maximum likelihood because “the input for path modeling is the covariance matrix, not the data. Therefore we have no residuals to estimate error with”. Left as Tom’s framing; strictly, ML is used because it estimates all the equations at once, and the default ML standard errors are not residual-free.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-paths-and-the-indirect-effect" class="slide level2">
+<h2>The paths and the indirect effect</h2>
+<div>
+<div id="webr-6" class="exercise-cell">
+
+</div>
+<script type="webr-6-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicGUgPC0gcGFyYW1ldGVyRXN0aW1hdGVzKGp1c3QubW9kZWwsIGJvb3QuY2kudHlwZSA9IFwicGVyY1wiLFxuICAgICAgICAgICAgICAgICAgICAgICAgIHN0YW5kYXJkaXplZCA9IFRSVUUpXG5wZSA8LSBwZVtwZSRsYWJlbCAhPSBcIlwiLCBjKFwibGFiZWxcIiwgXCJlc3RcIiwgXCJwdmFsdWVcIixcbiAgICAgICAgICAgICAgICAgICAgICAgICAgIFwiY2kubG93ZXJcIiwgXCJjaS51cHBlclwiLCBcInN0ZC5hbGxcIildXG5kYXRhLmZyYW1lKHBlWzFdLCByb3VuZChwZVstMV0sIDMpKSJ9
+</script>
+</div>
+<ul>
+<li><strong>a</strong> and <strong>b</strong> significant; <strong>c</strong> not (.06, <em>p</em> = .27)</li>
+<li><strong>ab = .07</strong>, 95% bootstrap CI [.02, .11]: excludes zero, so <strong>mediation</strong></li>
+</ul>
+<aside class="notes">
+<p>The notebook runs parameterestimates(just.model, boot.ci.type = “perc”, standardized = TRUE) and reads std.all (standardised estimates) and ci.lower/ci.upper (bootstrap percentile CIs). The full table has residual variances too (the “<sub></sub>” rows); the deck keeps the labelled paths and effects. Checked (seed 2026): a = .359 (p &lt; .001, CI .23 to .49), b = .181 (CI .09 to .29), c = .056 (p = .274, CI −.06 to .15), ab = .065 (CI .024 to .109), total = .121 (CI .01 to .22).</p>
+<p>Tom: “for every one unit increase in control, there is .07 unit increase on exhaustion passing through disconnection.” The normal-theory CI in summary() “is no good. We need the bootstrap confidence interval.” The z values match the t values from regression. The notebook reports the CI as .02 to .12 with its own (unseeded) 100 resamples; bootstrap CIs vary a little from run to run.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="judging-fit" class="slide level2">
+<h2>Judging fit</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Index</th>
+<th>Good fit</th>
+<th>Adequate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Model χ²</td>
+<td><em>p</em> &gt; .05</td>
+<td>sensitive to <em>N</em>, complexity, non-normality</td>
+</tr>
+<tr class="even">
+<td>CFI, TLI</td>
+<td>≥ .95</td>
+<td>≥ .90</td>
+</tr>
+<tr class="odd">
+<td>RMSEA</td>
+<td>≤ .05</td>
+<td>≤ .08 (90% CI upper limit &lt; .08)</td>
+</tr>
+<tr class="even">
+<td>SRMR</td>
+<td>&lt; .05</td>
+<td>&lt; .08</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Good fit is not strong effects</strong>: report the path coefficients too</li>
+</ul>
+<aside class="notes">
+<p>From the notebook’s “model fit detour”. Kline (1998) recommends at least four tests (chi-square, CFI, TLI, SRMR); Tom adds RMSEA.</p>
+<p>Chi-square is a “badness of fit” measure: significant means the model-implied covariance matrix differs from the observed one. Three ways it misleads: (i) the closer a model is to just identified, the better its fit; (ii) the larger the sample, the more likely a trivial misfit is significant; (iii) it is very sensitive to non-normality. With N &gt; 200 and good approximate fit, many researchers discount a significant chi-square.</p>
+<p>CFI compares the model with a null model of uncorrelated variables. TLI penalises complexity; Hu and Bentler (1999) suggest TLI &gt; .95. RMSEA is discrepancy per degree of freedom; in a well-fitting model the lower 90% limit is near 0 and the upper below .08. SRMR is the average standardised difference between observed and predicted covariances; 0 is perfect.</p>
+<p>Warning: “One could have perfect fit when all variables in the model were totally uncorrelated.” Low correlations make good fit easy; all measures overestimate fit for N &lt; 200.</p>
+<p>Corrections: (1) “If model chi-square &lt; .05” should be “if the chi-square p-value &lt; .05”. (2) The notebook says large samples make “a Type II error (rejecting something true)” more likely; rejecting a true model is a Type I error. (3) The notebook later uses a looser rule (CFI and TLI above .90, RMSEA and SRMR below .10, “general agreement”); the table gives its detour’s own cut-offs, and the over identified model meets both.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="just-identified-regression" class="title-slide slide level1 center">
+<h1>Just identified = regression</h1>
+
+</section>
+<section id="last-years-way-lm-and-mediate" class="slide level2">
+<h2>Last year’s way: <code>lm()</code> and <code>mediate()</code></h2>
+<div>
+<div id="webr-7" class="exercise-cell">
+
+</div>
+<script type="webr-7-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibGlicmFyeShtZWRpYXRpb24pXG5tb2RlbC5hIDwtIGxtKERpc2Nvbm5lY3Rpb24gfiAxICsgQ29udHJvbCwgZGF0YSA9IGVtcGxveWVlKVxubW9kZWwuYiA8LSBsbShFeGhhdXN0aW9uIH4gMSArIENvbnRyb2wgKyBEaXNjb25uZWN0aW9uLFxuICAgICAgICAgICAgICBkYXRhID0gZW1wbG95ZWUpXG5zZXQuc2VlZCgyMDI2KVxubWVkaWF0aW9uIDwtIG1lZGlhdGUobW9kZWwuYSwgbW9kZWwuYiwgdHJlYXQgPSBcIkNvbnRyb2xcIixcbiAgICAgICAgICAgICAgICAgICAgIG1lZGlhdG9yID0gXCJEaXNjb25uZWN0aW9uXCIsIGJvb3QgPSBUUlVFLFxuICAgICAgICAgICAgICAgICAgICAgc2ltcyA9IDEwMCwgYm9vdC5jaS50eXBlID0gXCJwZXJjXCIpIn0=
+</script>
+</div>
+<aside class="notes">
+<p>Last year’s analysis. ACME (average causal mediation effect) is the indirect effect, ADE the direct effect. Checked (seed 2026): ACME = .065, ADE = .056 (p = .26), total = .121: the same as the path model, give or take bootstrap differences. “This is no coincidence, a just identified model tested using path analysis is just a fancy way of doing multiple linear regression.” conf.level = 0.95 dropped from the notebook’s call: it is the default. mediate() prints “Running nonparametric bootstrap” while it works.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-mediation-results" class="slide level2">
+<h2>The mediation results</h2>
+<div>
+<div id="webr-8" class="exercise-cell">
+
+</div>
+<script type="webr-8-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicyA8LSBzdW1tYXJ5KG1lZGlhdGlvbilcbnRhYiA8LSByYmluZChBQ01FID0gYyhzJGQwLCBzJGQwLmNpLCBzJGQwLnApLFxuICAgICAgICAgICAgIEFERSA9IGMocyR6MCwgcyR6MC5jaSwgcyR6MC5wKSlcbmNvbG5hbWVzKHRhYikgPC0gYyhcImVzdFwiLCBcImNpLmxvd2VyXCIsIFwiY2kudXBwZXJcIiwgXCJwXCIpXG5yb3VuZCh0YWIsIDMpIn0=
+</script>
+</div>
+<ul>
+<li><strong>ACME</strong> = indirect (.06), <strong>ADE</strong> = direct (.06): as in the path model</li>
+</ul>
+<aside class="notes">
+<p>The notebook prints summary(mediation); its full printout (with the total effect and proportion mediated) does not fit a slide, so the deck pulls the ACME and ADE rows out of the summary object. Students should run summary(mediation) in RStudio. Checked (seed 2026): ACME = .065 (CI .03 to .12), ADE = .056 (p = .26), total = .121. Same as the just identified path model, give or take bootstrap differences.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="drawing-the-model-sempaths" class="slide level2">
+<h2>Drawing the model: <code>semPaths()</code></h2>
+<div>
+<div id="webr-9" class="exercise-cell">
+
+</div>
+<script type="webr-9-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImZpZy1oZWlnaHQiOjMuMn0sImNvZGUiOiJsaWJyYXJ5KHNlbVBsb3QpXG5zZW1QYXRocyhqdXN0Lm1vZGVsLCBcInBhclwiLCBzaXplTWFuID0gMTUsIHNpemVJbnQgPSAxNSxcbiAgICAgICAgIHNpemVMYXQgPSAxNSwgZWRnZS5sYWJlbC5jZXggPSAxLjUsIGZhZGUgPSBGQUxTRSkifQ==
+</script>
+</div>
+<ul>
+<li>“A bit clunky and, well, naff”: <strong>draw your own</strong> for papers</li>
+</ul>
+<aside class="notes">
+<p>Tom: semPaths() “plots very small by default, so we set some extra parameters to increase the size to make it readable”. He advises drawing your own path diagram in PowerPoint or similar; his version (the notebook’s justmodelout1.png) shows a = .36<em>, b = .18</em>, c = .06 (total .12<em>), ab = .07</em>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="the-over-identified-model" class="title-slide slide level1 center">
+<h1>The over identified model</h1>
+
+</section>
+<section id="shave-off-the-c-path" class="slide level2">
+<h2>Shave off the c path</h2>
+
+<img data-src="images/pb4a7-at8-path-analysis-overmodelsch.png" style="width:45.0%" alt="Path diagram: Control predicts Disconnection (a), Disconnection predicts Exhaustion (b); no direct path from Control to Exhaustion." class="r-stretch"><ul>
+<li>Theory: control affects exhaustion <strong>only through</strong> disconnection</li>
+<li>Now <strong>a</strong> and <strong>b</strong> alone must reproduce the correlations</li>
+</ul>
+<aside class="notes">
+<p>Tom: “you might be asking: Tom, if the just identified path model is just a fancy way of doing linear regression, then why have you made me do it?!” The real purpose is to test over identified models that omit paths. Parsimony: “Let’s grab Occam’s razor and shave it away!” If c is not needed, a and b should approximate the correlations well; if it is needed, they will not. “This is the principal of model fit.”</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="fit-the-over-identified-model" class="slide level2">
+<h2>Fit the over identified model</h2>
+<div>
+<div id="webr-10" class="exercise-cell">
+
+</div>
+<script type="webr-10-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibWVkLm1vZGVsMiA8LSBcIlxuICBFeGhhdXN0aW9uIH4gYiAqIERpc2Nvbm5lY3Rpb25cbiAgRGlzY29ubmVjdGlvbiB+IGEgKiBDb250cm9sXG4gIGFiIDo9IGEqYlxuXCJcbnNldC5zZWVkKDIwMjYpXG5vdmVyLm1vZGVsIDwtIHNlbShtZWQubW9kZWwyLCBkYXRhID0gZW1wbG95ZWUsXG4gICAgICAgICAgICAgICAgICBzZSA9IFwiYm9vdHN0cmFwXCIsIGJvb3RzdHJhcCA9IDEwMClcbnJvdW5kKGZpdE1lYXN1cmVzKG92ZXIubW9kZWwsIGMoXCJjaGlzcVwiLCBcImRmXCIsIFwicHZhbHVlXCIsIFwiY2ZpXCIsXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFwidGxpXCIsIFwicm1zZWFcIiwgXCJzcm1yXCIpKSwgMykifQ==
+</script>
+</div>
+<ul>
+<li><strong>1 df</strong>; CFI = .99, TLI = .97, RMSEA = .04, SRMR = .03: <strong>good fit</strong></li>
+</ul>
+<aside class="notes">
+<p>The notebook’s comment lines (# the b path, # the a path, # indirect effect) are dropped to fit the slide. The notebook runs summary(over.model, fit.measures = TRUE, standardized = TRUE, ci = TRUE); the deck pulls out the fit indices. Checked: chi-square(1) = 1.41, p = .235; CFI = .991, TLI = .974, RMSEA = .044, SRMR = .030. Matches the notebook.</p>
+<p>“The c path is indeed not needed in the model and this makes sense”: it was small and non-significant in the just identified model (b = .06, p &gt; .05). Without c, b and ab change slightly.</p>
+<p>For Tom: the RMSEA 90% CI is 0 to .195, so the upper limit is well above the .08 the fit detour asks for: with 1 df and N = 212, RMSEA is imprecise.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="observed-vs-model-implied-covariances" class="slide level2">
+<h2>Observed vs model-implied covariances</h2>
+<div>
+<div id="webr-11" class="exercise-cell">
+
+</div>
+<script type="webr-11-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicm91bmQoY292KGVtcGxveWVlWywgYyhcIkV4aGF1c3Rpb25cIiwgXCJEaXNjb25uZWN0aW9uXCIsXG4gICAgICAgICAgICAgICAgICAgICAgIFwiQ29udHJvbFwiKV0pLCAzKVxuZml0dGVkKG92ZXIubW9kZWwpJGNvdiJ9
+</script>
+</div>
+<ul>
+<li>Close, except <strong>Control–Exhaustion</strong> (.19 vs .11): the path we left out</li>
+</ul>
+<aside class="notes">
+<p>Checked: observed cov(Control, Exhaustion) = .188, implied .112; the other pairs match to about .002. (lavaan’s implied matrix divides by N rather than N − 1, hence the tiny differences on the diagonal.) The notebook calls cov(as.matrix(…)); cov() works on the data frame directly. fitted() returns a list; $cov prints just the matrix.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-indirect-effect-without-c" class="slide level2">
+<h2>The indirect effect without c</h2>
+<div>
+<div id="webr-12" class="exercise-cell">
+
+</div>
+<script type="webr-12-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicGUyIDwtIHBhcmFtZXRlckVzdGltYXRlcyhvdmVyLm1vZGVsLCBib290LmNpLnR5cGUgPSBcInBlcmNcIixcbiAgICAgICAgICAgICAgICAgICAgICAgICAgc3RhbmRhcmRpemVkID0gVFJVRSlcbnBlMiA8LSBwZTJbcGUyJGxhYmVsICE9IFwiXCIsIGMoXCJsYWJlbFwiLCBcImVzdFwiLCBcInB2YWx1ZVwiLFxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXCJjaS5sb3dlclwiLCBcImNpLnVwcGVyXCIsIFwic3RkLmFsbFwiKV1cbmRhdGEuZnJhbWUocGUyWzFdLCByb3VuZChwZTJbLTFdLCAzKSlcbmxhdkluc3BlY3Qob3Zlci5tb2RlbCwgd2hhdCA9IFwicnNxdWFyZVwiKSJ9
+</script>
+</div>
+<ul>
+<li><strong>ab = .07</strong>, CI excludes zero: mediation holds <strong>without</strong> the direct path</li>
+<li><em>R</em>²: <strong>8%</strong> of exhaustion, <strong>14%</strong> of disconnection</li>
+</ul>
+<aside class="notes">
+<p>Checked (seed 2026): a = .359 (CI .23 to .49), b = .202 (CI .12 to .29), ab = .072 (CI .04 to .12). The notebook reports .04 to .13 with its own 100 resamples. R-squared: exhaustion .085, disconnection .136. “We interpret these R2 values just like we always have.”</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="draw-it-yourself" class="slide level2">
+<h2>Draw it yourself</h2>
+
+<img data-src="images/pb4a7-at8-path-analysis-overmodelout2.png" style="width:50.0%" alt="Output path diagram: Control to Disconnection .36*, Disconnection to Exhaustion .20*, ab = .07*; R-squared .14 for Disconnection and .08 for Exhaustion." class="r-stretch"><ul>
+<li>Paths, the indirect effect, and each outcome’s <strong><em>R</em>²</strong> in the corner</li>
+</ul>
+<aside class="notes">
+<p>Tom’s own diagram for the over identified model. The notebook also draws it with semPaths(over.model, …) (“it is a bit rubbish”); same call as for the just identified model, so the deck skips it. Numbers match the deck’s run: a = .36, b = .20, ab = .07, R-squared .14 and .08.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="how-its-written" class="slide level2">
+<h2>How it’s written</h2>
+<ul>
+<li>Path analysis, maximum likelihood, <strong>lavaan</strong>; full mediation model; cut-offs: CFI and TLI &gt; .90, RMSEA and SRMR &lt; .10</li>
+<li><strong>Fit:</strong> CFI = .99, TLI = .97, RMSEA = .04, SRMR = .03</li>
+<li><strong>a:</strong> <em>b</em> = .36, <em>β</em> = .37, 95% bootstrap CI [.23, .49]; <strong>b:</strong> <em>b</em> = .20, <em>β</em> = .29, [.12, .29]</li>
+<li><strong>Indirect:</strong> <em>ab</em> = .07, 95% CI [.04, .12], 5,000 resamples in a paper</li>
+</ul>
+<aside class="notes">
+<p>Tom’s write-up, abridged on the slide. In full: “In order to test the hypothesized mediation model, path analysis with maximum likelihood estimation was conducted using the lavaan R package. A fully mediated model was tested that included one independent variable (manager control), one mediator variable (disconnection), and one dependent variable (exhaustion). Conventional cut-off criteria were adopted to indicate adequate fit for the hypothesised model to the observed data (TLI and CFI &gt; .90, RMSEA and SRMR &lt; .10). The path model displayed adequate fit to the data (CFI = .99, TLI = .97, RMSEA = .04, SRMR = .03)…”</p>
+<p>Corrections: “laavan” is lavaan; the a-path CI is printed “.24, 51” (missing point). The notebook’s CIs (a: .24 to .51; b: .11 to .31; ab: .04 to .13) come from its own run; the slide gives the deck’s seeded 100-resample values. The write-up says 5,000 resamples, but the code uses 100; checked with 5,000 resamples (seed 1): ab = .072, CI [.033, .119].</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="your-turn-thirst" class="title-slide slide level1 center">
+<h1>Your turn: thirst</h1>
+
+</section>
+<section id="room-temperature-thirst-and-drinking" class="slide level2">
+<h2>Room temperature, thirst and drinking</h2>
+<p>50 students rated their <strong>thirst</strong> and <strong>water drunk</strong> in lectures; the <strong>room temperature</strong> was recorded. Does thirst mediate temperature → drinking?</p>
+<div>
+<div id="webr-13" class="exercise-cell">
+
+</div>
+<script type="webr-13-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoidGhpcnN0IDwtIHJlYWRfY3N2KFwiZGF0YS90aGlyc3QuY3N2XCIsIHNob3dfY29sX3R5cGVzID0gRkFMU0UpXG5oZWFkKHRoaXJzdCwgMykifQ==
+</script>
+</div>
+<ul>
+<li><code>room_temp</code> (<em>x</em>), <code>thirst</code> (<em>m</em>), <code>consume</code> (<em>y</em>)</li>
+</ul>
+<aside class="notes">
+<p>Data from Table 3.1 in MacKinnon (2008, p.&nbsp;56). The researchers’ hypothesis: as room temperature rises, people get thirstier and then drink more water; thirst transmits the effect of temperature on drinking. Checked: 50 students; room_temp 67 to 72, thirst and consume 1 to 5. The notebook’s read_csv() path points to PB230/LT2/Workshop on another computer; thirst.csv is in the AT8 Workshop folder. The notebook writes “Mackinnon”; it is MacKinnon.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="task-both-models" class="slide level2">
+<h2>Task: both models</h2>
+<ul>
+<li>Specify and fit the <strong>just identified</strong> model (<code>just.thirst</code>) and the <strong>over identified</strong> model without <em>c</em> (<code>over.thirst</code>), as for the employees</li>
+<li>Just identified: are <strong>a</strong>, <strong>b</strong> and <strong>ab</strong> significant?</li>
+<li>Over identified: is the <strong>fit</strong> adequate? Which model do you <strong>prefer</strong>?</li>
+</ul>
+<div>
+<div id="webr-14" class="exercise-cell">
+
+</div>
+<script type="webr-14-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBZb3VyIHR1cm46IGZvbGxvdyBtZWQubW9kZWwgYW5kIG1lZC5tb2RlbDIifQ==
+</script>
+</div>
+<aside class="notes">
+<p>The worksheet’s activity: set up both models, fit them, summarise the just identified model (a, b and ab paths and the hypothesis), then the over identified model (CFI, TLI, RMSEA, SRMR, what poor fit means, which model to prefer). The worksheet gives no solutions; the next three slides are the deck’s.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="solution-the-just-identified-model" class="slide level2">
+<h2>Solution: the just identified model</h2>
+<div>
+<div id="webr-15" class="exercise-cell">
+
+</div>
+<script type="webr-15-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoianVzdC50aGlyc3QubW9kZWwgPC0gXCJcbiAgY29uc3VtZSB+IGMgKiByb29tX3RlbXAgKyBiICogdGhpcnN0XG4gIHRoaXJzdCB+IGEgKiByb29tX3RlbXBcbiAgYWIgOj0gYSpiXG5cIlxuc2V0LnNlZWQoMjAyNilcbmp1c3QudGhpcnN0IDwtIHNlbShqdXN0LnRoaXJzdC5tb2RlbCwgZGF0YSA9IHRoaXJzdCxcbiAgICAgICAgICAgICAgICAgICBzZSA9IFwiYm9vdHN0cmFwXCIsIGJvb3RzdHJhcCA9IDEwMClcbnBlMyA8LSBwYXJhbWV0ZXJFc3RpbWF0ZXMoanVzdC50aGlyc3QsIGJvb3QuY2kudHlwZSA9IFwicGVyY1wiKVxucGUzIDwtIHBlM1twZTMkbGFiZWwgIT0gXCJcIiwgYyhcImxhYmVsXCIsIFwiZXN0XCIsIFwicHZhbHVlXCIsXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICBcImNpLmxvd2VyXCIsIFwiY2kudXBwZXJcIildXG5kYXRhLmZyYW1lKHBlM1sxXSwgcm91bmQocGUzWy0xXSwgMykpIn0=
+</script>
+</div>
+<aside class="notes">
+<p>Checked (seed 2026): a = .34 (p = .001, CI .11 to .53), b = .45 (p = .001, CI .18 to .73), c = .21 (p = .084, CI −.03 to .45), ab = .15 (CI .04 to .26). a, b and ab are significant, so thirst mediates the effect of room temperature on drinking, in line with the hypothesis. The total effect is left out to keep the output short.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="solution-the-over-identified-model" class="slide level2">
+<h2>Solution: the over identified model</h2>
+<div>
+<div id="webr-16" class="exercise-cell">
+
+</div>
+<script type="webr-16-contents">
+eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoib3Zlci50aGlyc3QubW9kZWwgPC0gXCJcbiAgY29uc3VtZSB+IGIgKiB0aGlyc3RcbiAgdGhpcnN0IH4gYSAqIHJvb21fdGVtcFxuICBhYiA6PSBhKmJcblwiXG5zZXQuc2VlZCgyMDI2KVxub3Zlci50aGlyc3QgPC0gc2VtKG92ZXIudGhpcnN0Lm1vZGVsLCBkYXRhID0gdGhpcnN0LFxuICAgICAgICAgICAgICAgICAgIHNlID0gXCJib290c3RyYXBcIiwgYm9vdHN0cmFwID0gMTAwKVxucm91bmQoZml0TWVhc3VyZXMob3Zlci50aGlyc3QsIGMoXCJjaGlzcVwiLCBcImRmXCIsIFwicHZhbHVlXCIsIFwiY2ZpXCIsXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBcInRsaVwiLCBcInJtc2VhXCIsIFwic3JtclwiKSksIDMpIn0=
+</script>
+</div>
+<aside class="notes">
+<p>Checked: chi-square(1) = 2.52, p = .113; CFI = .926; TLI = .779; RMSEA = .174 (90% CI 0 to .457); SRMR = .073. In this model ab = .18 (CI .05 to .31).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="which-model" class="slide level2">
+<h2>Which model?</h2>
+<ul>
+<li><strong>CFI</strong> = .93 and <strong>SRMR</strong> = .07: adequate</li>
+<li><strong>TLI</strong> = .78 and <strong>RMSEA</strong> = .17: <strong>not</strong> adequate</li>
+<li>Dropping <em>c</em> loses real information: prefer the <strong>just identified</strong> model, even though <em>c</em> alone was not significant (<em>p</em> = .08)</li>
+</ul>
+<aside class="notes">
+<p>The deck’s answer to the worksheet’s questions, using the fit detour’s cut-offs (and the looser .90/.10 rule: TLI and RMSEA still fail). “If the fit is not adequate what does this mean?”: the model-implied covariance matrix does not approximate the observed one well, so the model needs the c path. Caveats worth raising: N = 50 is small (all indices overestimate fit for N &lt; 200), the chi-square is not significant (p = .11), and with 1 df RMSEA is very imprecise. For Tom to confirm this is the answer he wants.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="what-to-do-next" class="slide level2">
+<h2>What to do next</h2>
+<ul>
+<li>Finish the thirst activity in the AT8 worksheet</li>
+<li>Reading: Keith (2014), chapters 11, 12 and 13, in the AT8 Readings folder</li>
+</ul>
+<aside class="notes">
+<p>The readings are the three PDFs in PB4A7/AT8/Readings: Keith (2014) chapters 11, 12 and 13. The notebook does not assign them by name.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+<script type="webr-data">
+eyJvcHRpb25zIjp7ImJhc2VVcmwiOiJodHRwczovL3dlYnIuci13YXNtLm9yZy92MC42LjAvIn0sInBhY2thZ2VzIjp7InBrZ3MiOlsiZXZhbHVhdGUiLCJrbml0ciIsImh0bWx0b29scyIsInJlYWRyIiwibGF2YWFuIiwic2VtUGxvdCIsIkhtaXNjIiwicGVyZm9ybWFuY2UiLCJzZWUiLCJwYXRjaHdvcmsiLCJtZWRpYXRpb24iXSwicmVwb3MiOltdfSwicmVuZGVyX2RmIjoiZGVmYXVsdCJ9
+</script>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0xNiIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfMTY7XG4gIGlmICh3aW5kb3cuSFRNTFdpZGdldHMpIHtcbiAgICB3aW5kb3cuSFRNTFdpZGdldHMuc3RhdGljUmVuZGVyKCk7XG4gIH1cbiAgaWYgKHdpbmRvdy5QYWdlZFRhYmxlRG9jKSB7XG4gICAgd2luZG93LlBhZ2VkVGFibGVEb2MuaW5pdEFsbCgpO1xuICB9XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici0xNiIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzE2ID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItMTYtY29udGVudHNcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBibG9jayA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKHNjcmlwdENvbnRlbnQpKTtcblxuICBjb25zdCBvcHRpb25zID0gT2JqZWN0LmFzc2lnbih7IGlkOiBgd2Vici0xNi1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG5cbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG5fd2Vicl92YWx1ZV8xNiA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfMTYsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0xNSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfMTU7XG4gIGlmICh3aW5kb3cuSFRNTFdpZGdldHMpIHtcbiAgICB3aW5kb3cuSFRNTFdpZGdldHMuc3RhdGljUmVuZGVyKCk7XG4gIH1cbiAgaWYgKHdpbmRvdy5QYWdlZFRhYmxlRG9jKSB7XG4gICAgd2luZG93LlBhZ2VkVGFibGVEb2MuaW5pdEFsbCgpO1xuICB9XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici0xNSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzE1ID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItMTUtY29udGVudHNcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBibG9jayA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKHNjcmlwdENvbnRlbnQpKTtcblxuICBjb25zdCBvcHRpb25zID0gT2JqZWN0LmFzc2lnbih7IGlkOiBgd2Vici0xNS1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG5cbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG5fd2Vicl92YWx1ZV8xNSA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfMTUsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0xNCIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfMTQ7XG4gIGlmICh3aW5kb3cuSFRNTFdpZGdldHMpIHtcbiAgICB3aW5kb3cuSFRNTFdpZGdldHMuc3RhdGljUmVuZGVyKCk7XG4gIH1cbiAgaWYgKHdpbmRvdy5QYWdlZFRhYmxlRG9jKSB7XG4gICAgd2luZG93LlBhZ2VkVGFibGVEb2MuaW5pdEFsbCgpO1xuICB9XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici0xNCIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzE0ID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItMTQtY29udGVudHNcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBibG9jayA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKHNjcmlwdENvbnRlbnQpKTtcblxuICBjb25zdCBvcHRpb25zID0gT2JqZWN0LmFzc2lnbih7IGlkOiBgd2Vici0xNC1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG5cbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG5fd2Vicl92YWx1ZV8xNCA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfMTQsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0xMyIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfMTM7XG4gIGlmICh3aW5kb3cuSFRNTFdpZGdldHMpIHtcbiAgICB3aW5kb3cuSFRNTFdpZGdldHMuc3RhdGljUmVuZGVyKCk7XG4gIH1cbiAgaWYgKHdpbmRvdy5QYWdlZFRhYmxlRG9jKSB7XG4gICAgd2luZG93LlBhZ2VkVGFibGVEb2MuaW5pdEFsbCgpO1xuICB9XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici0xMyIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzEzID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItMTMtY29udGVudHNcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBibG9jayA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKHNjcmlwdENvbnRlbnQpKTtcblxuICBjb25zdCBvcHRpb25zID0gT2JqZWN0LmFzc2lnbih7IGlkOiBgd2Vici0xMy1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG5cbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG5fd2Vicl92YWx1ZV8xMyA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfMTMsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0xMiIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfMTI7XG4gIGlmICh3aW5kb3cuSFRNTFdpZGdldHMpIHtcbiAgICB3aW5kb3cuSFRNTFdpZGdldHMuc3RhdGljUmVuZGVyKCk7XG4gIH1cbiAgaWYgKHdpbmRvdy5QYWdlZFRhYmxlRG9jKSB7XG4gICAgd2luZG93LlBhZ2VkVGFibGVEb2MuaW5pdEFsbCgpO1xuICB9XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici0xMiIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzEyID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItMTItY29udGVudHNcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBibG9jayA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKHNjcmlwdENvbnRlbnQpKTtcblxuICBjb25zdCBvcHRpb25zID0gT2JqZWN0LmFzc2lnbih7IGlkOiBgd2Vici0xMi1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG5cbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG5fd2Vicl92YWx1ZV8xMiA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfMTIsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0xMSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfMTE7XG4gIGlmICh3aW5kb3cuSFRNTFdpZGdldHMpIHtcbiAgICB3aW5kb3cuSFRNTFdpZGdldHMuc3RhdGljUmVuZGVyKCk7XG4gIH1cbiAgaWYgKHdpbmRvdy5QYWdlZFRhYmxlRG9jKSB7XG4gICAgd2luZG93LlBhZ2VkVGFibGVEb2MuaW5pdEFsbCgpO1xuICB9XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici0xMSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzExID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItMTEtY29udGVudHNcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBibG9jayA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKHNjcmlwdENvbnRlbnQpKTtcblxuICBjb25zdCBvcHRpb25zID0gT2JqZWN0LmFzc2lnbih7IGlkOiBgd2Vici0xMS1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG5cbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG5fd2Vicl92YWx1ZV8xMSA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfMTEsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0xMCIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfMTA7XG4gIGlmICh3aW5kb3cuSFRNTFdpZGdldHMpIHtcbiAgICB3aW5kb3cuSFRNTFdpZGdldHMuc3RhdGljUmVuZGVyKCk7XG4gIH1cbiAgaWYgKHdpbmRvdy5QYWdlZFRhYmxlRG9jKSB7XG4gICAgd2luZG93LlBhZ2VkVGFibGVEb2MuaW5pdEFsbCgpO1xuICB9XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici0xMCIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzEwID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItMTAtY29udGVudHNcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBibG9jayA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKHNjcmlwdENvbnRlbnQpKTtcblxuICBjb25zdCBvcHRpb25zID0gT2JqZWN0LmFzc2lnbih7IGlkOiBgd2Vici0xMC1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG5cbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG5fd2Vicl92YWx1ZV8xMCA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfMTAsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC05IiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoie1xuICAvLyBXYWl0IGZvciBvdXRwdXQgdG8gYmUgd3JpdHRlbiB0byB0aGUgRE9NLCB0aGVuIHRyaWdnZXIgd2lkZ2V0IHJlbmRlcmluZ1xuICBhd2FpdCBfd2Vicl92YWx1ZV85O1xuICBpZiAod2luZG93LkhUTUxXaWRnZXRzKSB7XG4gICAgd2luZG93LkhUTUxXaWRnZXRzLnN0YXRpY1JlbmRlcigpO1xuICB9XG4gIGlmICh3aW5kb3cuUGFnZWRUYWJsZURvYykge1xuICAgIHdpbmRvdy5QYWdlZFRhYmxlRG9jLmluaXRBbGwoKTtcbiAgfVxufVxuIn0seyJjZWxsTmFtZSI6IndlYnItOSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzkgPSB7XG4gIGNvbnN0IHsgV2ViUkV4ZXJjaXNlRWRpdG9yLCBiNjREZWNvZGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwid2Vici05LWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHdlYnItOS1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG5cbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG5fd2Vicl92YWx1ZV85ID0gd2ViUk9qcy5wcm9jZXNzKF93ZWJyX2VkaXRvcl85LCB7fSk7XG4ifSx7ImNlbGxOYW1lIjoid2Vici13aWRnZXQtOCIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfODtcbiAgaWYgKHdpbmRvdy5IVE1MV2lkZ2V0cykge1xuICAgIHdpbmRvdy5IVE1MV2lkZ2V0cy5zdGF0aWNSZW5kZXIoKTtcbiAgfVxuICBpZiAod2luZG93LlBhZ2VkVGFibGVEb2MpIHtcbiAgICB3aW5kb3cuUGFnZWRUYWJsZURvYy5pbml0QWxsKCk7XG4gIH1cbn1cbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLTgiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF93ZWJyX2VkaXRvcl84ID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItOC1jb250ZW50c1xcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGJsb2NrID0gSlNPTi5wYXJzZShiNjREZWNvZGUoc2NyaXB0Q29udGVudCkpO1xuXG4gIGNvbnN0IG9wdGlvbnMgPSBPYmplY3QuYXNzaWduKHsgaWQ6IGB3ZWJyLTgtY29udGVudHNgIH0sIGJsb2NrLmF0dHIpO1xuICBjb25zdCBlZGl0b3IgPSBuZXcgV2ViUkV4ZXJjaXNlRWRpdG9yKHdlYlJPanMud2ViUlByb21pc2UsIGJsb2NrLmNvZGUsIG9wdGlvbnMpO1xuXG4gIHJldHVybiBlZGl0b3IuY29udGFpbmVyO1xufVxuX3dlYnJfdmFsdWVfOCA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfOCwge30pO1xuIn0seyJjZWxsTmFtZSI6IndlYnItd2lkZ2V0LTciLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJ7XG4gIC8vIFdhaXQgZm9yIG91dHB1dCB0byBiZSB3cml0dGVuIHRvIHRoZSBET00sIHRoZW4gdHJpZ2dlciB3aWRnZXQgcmVuZGVyaW5nXG4gIGF3YWl0IF93ZWJyX3ZhbHVlXzc7XG4gIGlmICh3aW5kb3cuSFRNTFdpZGdldHMpIHtcbiAgICB3aW5kb3cuSFRNTFdpZGdldHMuc3RhdGljUmVuZGVyKCk7XG4gIH1cbiAgaWYgKHdpbmRvdy5QYWdlZFRhYmxlRG9jKSB7XG4gICAgd2luZG93LlBhZ2VkVGFibGVEb2MuaW5pdEFsbCgpO1xuICB9XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici03IiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldCIsInNvdXJjZSI6InZpZXdvZiBfd2Vicl9lZGl0b3JfNyA9IHtcbiAgY29uc3QgeyBXZWJSRXhlcmNpc2VFZGl0b3IsIGI2NERlY29kZSB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcbiAgY29uc3Qgc2NyaXB0Q29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ3ZWJyLTctY29udGVudHNcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBibG9jayA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKHNjcmlwdENvbnRlbnQpKTtcblxuICBjb25zdCBvcHRpb25zID0gT2JqZWN0LmFzc2lnbih7IGlkOiBgd2Vici03LWNvbnRlbnRzYCB9LCBibG9jay5hdHRyKTtcbiAgY29uc3QgZWRpdG9yID0gbmV3IFdlYlJFeGVyY2lzZUVkaXRvcih3ZWJST2pzLndlYlJQcm9taXNlLCBibG9jay5jb2RlLCBvcHRpb25zKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl93ZWJyX3ZhbHVlXzcgPSB3ZWJST2pzLnByb2Nlc3MoX3dlYnJfZWRpdG9yXzcsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC02IiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoie1xuICAvLyBXYWl0IGZvciBvdXRwdXQgdG8gYmUgd3JpdHRlbiB0byB0aGUgRE9NLCB0aGVuIHRyaWdnZXIgd2lkZ2V0IHJlbmRlcmluZ1xuICBhd2FpdCBfd2Vicl92YWx1ZV82O1xuICBpZiAod2luZG93LkhUTUxXaWRnZXRzKSB7XG4gICAgd2luZG93LkhUTUxXaWRnZXRzLnN0YXRpY1JlbmRlcigpO1xuICB9XG4gIGlmICh3aW5kb3cuUGFnZWRUYWJsZURvYykge1xuICAgIHdpbmRvdy5QYWdlZFRhYmxlRG9jLmluaXRBbGwoKTtcbiAgfVxufVxuIn0seyJjZWxsTmFtZSI6IndlYnItNiIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzYgPSB7XG4gIGNvbnN0IHsgV2ViUkV4ZXJjaXNlRWRpdG9yLCBiNjREZWNvZGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwid2Vici02LWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHdlYnItNi1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG5cbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG5fd2Vicl92YWx1ZV82ID0gd2ViUk9qcy5wcm9jZXNzKF93ZWJyX2VkaXRvcl82LCB7fSk7XG4ifSx7ImNlbGxOYW1lIjoid2Vici13aWRnZXQtNSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfNTtcbiAgaWYgKHdpbmRvdy5IVE1MV2lkZ2V0cykge1xuICAgIHdpbmRvdy5IVE1MV2lkZ2V0cy5zdGF0aWNSZW5kZXIoKTtcbiAgfVxuICBpZiAod2luZG93LlBhZ2VkVGFibGVEb2MpIHtcbiAgICB3aW5kb3cuUGFnZWRUYWJsZURvYy5pbml0QWxsKCk7XG4gIH1cbn1cbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLTUiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF93ZWJyX2VkaXRvcl81ID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItNS1jb250ZW50c1xcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGJsb2NrID0gSlNPTi5wYXJzZShiNjREZWNvZGUoc2NyaXB0Q29udGVudCkpO1xuXG4gIGNvbnN0IG9wdGlvbnMgPSBPYmplY3QuYXNzaWduKHsgaWQ6IGB3ZWJyLTUtY29udGVudHNgIH0sIGJsb2NrLmF0dHIpO1xuICBjb25zdCBlZGl0b3IgPSBuZXcgV2ViUkV4ZXJjaXNlRWRpdG9yKHdlYlJPanMud2ViUlByb21pc2UsIGJsb2NrLmNvZGUsIG9wdGlvbnMpO1xuXG4gIHJldHVybiBlZGl0b3IuY29udGFpbmVyO1xufVxuX3dlYnJfdmFsdWVfNSA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfNSwge30pO1xuIn0seyJjZWxsTmFtZSI6IndlYnItd2lkZ2V0LTQiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJ7XG4gIC8vIFdhaXQgZm9yIG91dHB1dCB0byBiZSB3cml0dGVuIHRvIHRoZSBET00sIHRoZW4gdHJpZ2dlciB3aWRnZXQgcmVuZGVyaW5nXG4gIGF3YWl0IF93ZWJyX3ZhbHVlXzQ7XG4gIGlmICh3aW5kb3cuSFRNTFdpZGdldHMpIHtcbiAgICB3aW5kb3cuSFRNTFdpZGdldHMuc3RhdGljUmVuZGVyKCk7XG4gIH1cbiAgaWYgKHdpbmRvdy5QYWdlZFRhYmxlRG9jKSB7XG4gICAgd2luZG93LlBhZ2VkVGFibGVEb2MuaW5pdEFsbCgpO1xuICB9XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici00IiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldCIsInNvdXJjZSI6InZpZXdvZiBfd2Vicl9lZGl0b3JfNCA9IHtcbiAgY29uc3QgeyBXZWJSRXhlcmNpc2VFZGl0b3IsIGI2NERlY29kZSB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcbiAgY29uc3Qgc2NyaXB0Q29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ3ZWJyLTQtY29udGVudHNcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBibG9jayA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKHNjcmlwdENvbnRlbnQpKTtcblxuICBjb25zdCBvcHRpb25zID0gT2JqZWN0LmFzc2lnbih7IGlkOiBgd2Vici00LWNvbnRlbnRzYCB9LCBibG9jay5hdHRyKTtcbiAgY29uc3QgZWRpdG9yID0gbmV3IFdlYlJFeGVyY2lzZUVkaXRvcih3ZWJST2pzLndlYlJQcm9taXNlLCBibG9jay5jb2RlLCBvcHRpb25zKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl93ZWJyX3ZhbHVlXzQgPSB3ZWJST2pzLnByb2Nlc3MoX3dlYnJfZWRpdG9yXzQsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0zIiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoie1xuICAvLyBXYWl0IGZvciBvdXRwdXQgdG8gYmUgd3JpdHRlbiB0byB0aGUgRE9NLCB0aGVuIHRyaWdnZXIgd2lkZ2V0IHJlbmRlcmluZ1xuICBhd2FpdCBfd2Vicl92YWx1ZV8zO1xuICBpZiAod2luZG93LkhUTUxXaWRnZXRzKSB7XG4gICAgd2luZG93LkhUTUxXaWRnZXRzLnN0YXRpY1JlbmRlcigpO1xuICB9XG4gIGlmICh3aW5kb3cuUGFnZWRUYWJsZURvYykge1xuICAgIHdpbmRvdy5QYWdlZFRhYmxlRG9jLmluaXRBbGwoKTtcbiAgfVxufVxuIn0seyJjZWxsTmFtZSI6IndlYnItMyIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzMgPSB7XG4gIGNvbnN0IHsgV2ViUkV4ZXJjaXNlRWRpdG9yLCBiNjREZWNvZGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwid2Vici0zLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHdlYnItMy1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG5cbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG5fd2Vicl92YWx1ZV8zID0gd2ViUk9qcy5wcm9jZXNzKF93ZWJyX2VkaXRvcl8zLCB7fSk7XG4ifSx7ImNlbGxOYW1lIjoid2Vici13aWRnZXQtMiIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfMjtcbiAgaWYgKHdpbmRvdy5IVE1MV2lkZ2V0cykge1xuICAgIHdpbmRvdy5IVE1MV2lkZ2V0cy5zdGF0aWNSZW5kZXIoKTtcbiAgfVxuICBpZiAod2luZG93LlBhZ2VkVGFibGVEb2MpIHtcbiAgICB3aW5kb3cuUGFnZWRUYWJsZURvYy5pbml0QWxsKCk7XG4gIH1cbn1cbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLTIiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF93ZWJyX2VkaXRvcl8yID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItMi1jb250ZW50c1xcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGJsb2NrID0gSlNPTi5wYXJzZShiNjREZWNvZGUoc2NyaXB0Q29udGVudCkpO1xuXG4gIGNvbnN0IG9wdGlvbnMgPSBPYmplY3QuYXNzaWduKHsgaWQ6IGB3ZWJyLTItY29udGVudHNgIH0sIGJsb2NrLmF0dHIpO1xuICBjb25zdCBlZGl0b3IgPSBuZXcgV2ViUkV4ZXJjaXNlRWRpdG9yKHdlYlJPanMud2ViUlByb21pc2UsIGJsb2NrLmNvZGUsIG9wdGlvbnMpO1xuXG4gIHJldHVybiBlZGl0b3IuY29udGFpbmVyO1xufVxuX3dlYnJfdmFsdWVfMiA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfMiwge30pO1xuIn0seyJjZWxsTmFtZSI6IndlYnItd2lkZ2V0LTEiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJ7XG4gIC8vIFdhaXQgZm9yIG91dHB1dCB0byBiZSB3cml0dGVuIHRvIHRoZSBET00sIHRoZW4gdHJpZ2dlciB3aWRnZXQgcmVuZGVyaW5nXG4gIGF3YWl0IF93ZWJyX3ZhbHVlXzE7XG4gIGlmICh3aW5kb3cuSFRNTFdpZGdldHMpIHtcbiAgICB3aW5kb3cuSFRNTFdpZGdldHMuc3RhdGljUmVuZGVyKCk7XG4gIH1cbiAgaWYgKHdpbmRvdy5QYWdlZFRhYmxlRG9jKSB7XG4gICAgd2luZG93LlBhZ2VkVGFibGVEb2MuaW5pdEFsbCgpO1xuICB9XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici0xIiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldCIsInNvdXJjZSI6InZpZXdvZiBfd2Vicl9lZGl0b3JfMSA9IHtcbiAgY29uc3QgeyBXZWJSRXhlcmNpc2VFZGl0b3IsIGI2NERlY29kZSB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcbiAgY29uc3Qgc2NyaXB0Q29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ3ZWJyLTEtY29udGVudHNcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBibG9jayA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKHNjcmlwdENvbnRlbnQpKTtcblxuICBjb25zdCBvcHRpb25zID0gT2JqZWN0LmFzc2lnbih7IGlkOiBgd2Vici0xLWNvbnRlbnRzYCB9LCBibG9jay5hdHRyKTtcbiAgY29uc3QgZWRpdG9yID0gbmV3IFdlYlJFeGVyY2lzZUVkaXRvcih3ZWJST2pzLndlYlJQcm9taXNlLCBibG9jay5jb2RlLCBvcHRpb25zKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl93ZWJyX3ZhbHVlXzEgPSB3ZWJST2pzLnByb2Nlc3MoX3dlYnJfZWRpdG9yXzEsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLXByZWx1ZGUiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJ3ZWJST2pzID0ge1xuICBjb25zdCB7IFdlYlIsIENoYW5uZWxUeXBlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lLldlYlI7XG4gIGNvbnN0IHtcbiAgICBXZWJSRXZhbHVhdG9yLFxuICAgIFdlYlJFbnZpcm9ubWVudE1hbmFnZXIsXG4gICAgc2V0dXBSLFxuICAgIGI2NERlY29kZSxcbiAgICBjb2xsYXBzZVBhdGhcbiAgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG5cbiAgY29uc3Qgc3RhdHVzQ29udGFpbmVyID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoXCJleGVyY2lzZS1sb2FkaW5nLXN0YXR1c1wiKTtcbiAgY29uc3QgaW5kaWNhdG9yQ29udGFpbmVyID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoXCJleGVyY2lzZS1sb2FkaW5nLWluZGljYXRvclwiKTtcbiAgaW5kaWNhdG9yQ29udGFpbmVyLmNsYXNzTGlzdC5yZW1vdmUoXCJkLW5vbmVcIik7XG5cbiAgbGV0IHN0YXR1c1RleHQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwiZGl2XCIpXG4gIHN0YXR1c1RleHQuY2xhc3NMaXN0ID0gXCJleGVyY2lzZS1sb2FkaW5nLWRldGFpbHNcIjtcbiAgc3RhdHVzVGV4dCA9IHN0YXR1c0NvbnRhaW5lci5hcHBlbmRDaGlsZChzdGF0dXNUZXh0KTtcbiAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBJbml0aWFsaXNlYDtcblxuICAvLyBIb2lzdCBpbmRpY2F0b3Igb3V0IGZyb20gZmluYWwgc2xpZGUgd2hlbiBydW5uaW5nIHVuZGVyIHJldmVhbFxuICBjb25zdCByZXZlYWxTdGF0dXMgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKFwiLnJldmVhbCAuZXhlcmNpc2UtbG9hZGluZy1pbmRpY2F0b3JcIik7XG4gIGlmIChyZXZlYWxTdGF0dXMpIHtcbiAgICByZXZlYWxTdGF0dXMucmVtb3ZlKCk7XG4gICAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcihcIi5yZXZlYWwgPiAuc2xpZGVzXCIpLmFwcGVuZENoaWxkKHJldmVhbFN0YXR1cyk7XG4gIH1cblxuICAvLyBNYWtlIGFueSByZXZlYWwgc2xpZGVzIHdpdGggbGl2ZSBjZWxscyBzY3JvbGxhYmxlXG4gIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoXCIucmV2ZWFsIC5leGVyY2lzZS1jZWxsXCIpLmZvckVhY2goKGVsKSA9PiB7XG4gICAgZWwuY2xvc2VzdCgnc2VjdGlvbi5zbGlkZScpLmNsYXNzTGlzdC5hZGQoXCJzY3JvbGxhYmxlXCIpO1xuICB9KVxuXG4gIC8vIHdlYlIgc3VwcGxlbWVudGFsIGRhdGEgYW5kIG9wdGlvbnNcbiAgY29uc3QgZGF0YUNvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwid2Vici1kYXRhXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgZGF0YSA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKGRhdGFDb250ZW50KSk7XG5cbiAgLy8gR3JhYiBsaXN0IG9mIHJlc291cmNlcyB0byBiZSBkb3dubG9hZGVkXG4gIGNvbnN0IGZpbGVzQ29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ2ZnMtZmlsZVxcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGZpbGVzID0gSlNPTi5wYXJzZShiNjREZWNvZGUoZmlsZXNDb250ZW50KSk7XG5cbiAgLy8gSW5pdGlhbGlzZSB3ZWJSIGFuZCBzZXR1cCBmb3IgUiBjb2RlIGV2YWx1YXRpb25cbiAgbGV0IHdlYlJQcm9taXNlID0gKGFzeW5jICh3ZWJSKSA9PiB7XG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyB3ZWJSYDtcbiAgICBhd2FpdCB3ZWJSLmluaXQoKTtcblxuICAgIC8vIEluc3RhbGwgcHJvdmlkZWQgbGlzdCBvZiBwYWNrYWdlc1xuICAgIC8vIEVuc3VyZSB3ZWJSIGRlZmF1bHQgcmVwbyBpcyBpbmNsdWRlZFxuICAgIGRhdGEucGFja2FnZXMucmVwb3MucHVzaChcImh0dHBzOi8vcmVwby5yLXdhc20ub3JnXCIpXG4gICAgYXdhaXQgZGF0YS5wYWNrYWdlcy5wa2dzLm1hcCgocGtnKSA9PiAoKSA9PiB7XG4gICAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYERvd25sb2FkaW5nIHBhY2thZ2U6ICR7cGtnfWA7XG4gICAgICByZXR1cm4gd2ViUi5ldmFsUlZvaWQoYFxuICAgICAgICB3ZWJyOjppbnN0YWxsKHBrZywgcmVwb3MgPSByZXBvcylcbiAgICAgICAgbGlicmFyeShwa2csIGNoYXJhY3Rlci5vbmx5ID0gVFJVRSlcbiAgICAgIGAsIHsgZW52OiB7XG4gICAgICAgIHBrZzogcGtnLFxuICAgICAgICByZXBvczogZGF0YS5wYWNrYWdlcy5yZXBvcyxcbiAgICAgIH19KTtcbiAgICB9KS5yZWR1Y2UoKGN1ciwgbmV4dCkgPT4gY3VyLnRoZW4obmV4dCksIFByb21pc2UucmVzb2x2ZSgpKTtcblxuICAgIC8vIERvd25sb2FkIGFuZCBpbnN0YWxsIHJlc291cmNlc1xuICAgIGF3YWl0IGZpbGVzLm1hcCgoZmlsZSkgPT4gYXN5bmMgKCkgPT4ge1xuICAgICAgY29uc3QgbmFtZSA9IGZpbGUuc3Vic3RyaW5nKGZpbGUubGFzdEluZGV4T2YoJy8nKSArIDEpO1xuICAgICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyByZXNvdXJjZTogJHtuYW1lfWA7XG4gICAgICBjb25zdCByZXNwb25zZSA9IGF3YWl0IGZldGNoKGZpbGUpO1xuICAgICAgaWYgKCFyZXNwb25zZS5vaykge1xuICAgICAgICB0aHJvdyBuZXcgRXJyb3IoYENhbid0IGRvd25sb2FkIFxcYCR7ZmlsZX1cXGAuIEVycm9yICR7cmVzcG9uc2Uuc3RhdHVzfTogXCIke3Jlc3BvbnNlLnN0YXR1c1RleHR9XCIuYCk7XG4gICAgICB9XG4gICAgICBjb25zdCBkYXRhID0gYXdhaXQgcmVzcG9uc2UuYXJyYXlCdWZmZXIoKTtcblxuICAgICAgLy8gU3RvcmUgVVJMcyBpbiB0aGUgY3dkIHdpdGhvdXQgYW55IHN1YmRpcmVjdG9yeSBzdHJ1Y3R1cmVcbiAgICAgIGlmIChmaWxlLmluY2x1ZGVzKFwiOi8vXCIpKSB7XG4gICAgICAgIGZpbGUgPSBuYW1lO1xuICAgICAgfVxuXG4gICAgICAvLyBDb2xsYXBzZSBoaWdoZXIgZGlyZWN0b3J5IHN0cnVjdHVyZVxuICAgICAgZmlsZSA9IGNvbGxhcHNlUGF0aChmaWxlKTtcblxuICAgICAgLy8gQ3JlYXRlIGRpcmVjdG9yeSB0cmVlLCBpZ25vcmluZyBcImRpcmVjdG9yeSBleGlzdHNcIiBWRlMgZXJyb3JzXG4gICAgICBjb25zdCBwYXJ0cyA9IGZpbGUuc3BsaXQoJy8nKS5zbGljZSgwLCAtMSk7XG4gICAgICBsZXQgcGF0aCA9ICcnO1xuICAgICAgd2hpbGUgKHBhcnRzLmxlbmd0aCA+IDApIHtcbiAgICAgICAgcGF0aCArPSBwYXJ0cy5zaGlmdCgpICsgJy8nO1xuICAgICAgICBjb25zdCBhbmFseXNpcyA9IGF3YWl0IHdlYlIuRlMuYW5hbHl6ZVBhdGgocGF0aCk7XG4gICAgICAgIGlmICghYW5hbHlzaXMuZXhpc3RzKSB7XG4gICAgICAgICAgdHJ5IHtcbiAgICAgICAgICAgIGF3YWl0IHdlYlIuRlMubWtkaXIocGF0aCk7XG4gICAgICAgICAgfSBjYXRjaCAoZSkge1xuICAgICAgICAgICAgdGhyb3cgbmV3IEVycm9yKGBGaWxlc3lzdGVtIEVycm9yOiBcIiR7ZS5tZXNzYWdlfVwiLmApO1xuICAgICAgICAgIH1cbiAgICAgICAgfVxuICAgICAgfVxuXG4gICAgICAvLyBXcml0ZSB0aGlzIGZpbGUgdG8gdGhlIFZGU1xuICAgICAgcmV0dXJuIGF3YWl0IHdlYlIuRlMud3JpdGVGaWxlKGZpbGUsIG5ldyBVaW50OEFycmF5KGRhdGEpKTtcbiAgICB9KS5yZWR1Y2UoKGN1ciwgbmV4dCkgPT4gY3VyLnRoZW4obmV4dCksIFByb21pc2UucmVzb2x2ZSgpKTtcblxuICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgSW5zdGFsbGluZyB3ZWJSIHNoaW1zYDtcbiAgICBhd2FpdCB3ZWJSLmV2YWxSVm9pZChgd2Vicjo6c2hpbV9pbnN0YWxsKClgKTtcblxuICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgV2ViUiBlbnZpcm9ubWVudCBzZXR1cGA7XG4gICAgYXdhaXQgc2V0dXBSKHdlYlIsIGRhdGEpO1xuXG4gICAgc3RhdHVzVGV4dC5yZW1vdmUoKTtcbiAgICBpZiAoc3RhdHVzQ29udGFpbmVyLmNoaWxkcmVuLmxlbmd0aCA9PSAwKSB7XG4gICAgICBzdGF0dXNDb250YWluZXIucGFyZW50Tm9kZS5yZW1vdmUoKTtcbiAgICB9XG4gICAgcmV0dXJuIHdlYlI7XG4gIH0pKG5ldyBXZWJSKGRhdGEub3B0aW9ucykpO1xuXG4gIC8vIEtlZXAgdHJhY2sgb2YgaW5pdGlhbCBPSlMgYmxvY2sgcmVuZGVyXG4gIGNvbnN0IHJlbmRlcmVkT2pzID0ge307XG5cbiAgY29uc3QgcHJvY2VzcyA9IGFzeW5jIChjb250ZXh0LCBpbnB1dHMpID0+IHtcbiAgICBjb25zdCB3ZWJSID0gYXdhaXQgd2ViUlByb21pc2U7XG4gICAgY29uc3QgZXZhbHVhdG9yID0gbmV3IFdlYlJFdmFsdWF0b3Iod2ViUiwgY29udGV4dClcbiAgICBhd2FpdCBldmFsdWF0b3IucHJvY2VzcyhpbnB1dHMpO1xuICAgIHJldHVybiBldmFsdWF0b3IuY29udGFpbmVyO1xuICB9XG5cbiAgcmV0dXJuIHtcbiAgICBwcm9jZXNzLFxuICAgIHdlYlJQcm9taXNlLFxuICAgIHJlbmRlcmVkT2pzLFxuICB9O1xufVxuIn1dfQ==
+</script>
+<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
+<div id="exercise-loading-status" class="d-flex gap-2">
+
+</div>
+<div class="spinner-grow spinner-grow-sm">
+
+</div>
+</div>
+<script type="vfs-file">
+WyJkYXRhL2VtcGxveWVlLWF0OC5jc3YiLCJkYXRhL3RoaXJzdC5jc3YiXQ==
+</script>
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="images/lse-pbs-logo.png" class="slide-logo"></p>
+<div class="footer footer-default">
+<p>PB4A7 · Autumn Term Week 8</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="pb4a7-at8-path-analysis_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="pb4a7-at8-path-analysis_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="pb4a7-at8-path-analysis_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="pb4a7-at8-path-analysis_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="pb4a7-at8-path-analysis_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="pb4a7-at8-path-analysis_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="pb4a7-at8-path-analysis_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="pb4a7-at8-path-analysis_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="pb4a7-at8-path-analysis_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="pb4a7-at8-path-analysis_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script type="ojs-module-contents">
+    eyJjb250ZW50cyI6W119
+    </script>
+    <script type="module">
+    if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+    window._ojs.paths.runtimeToDoc = "../../..";
+    window._ojs.paths.runtimeToRoot = "../../..";
+    window._ojs.paths.docToRoot = "";
+    window._ojs.selfContained = false;
+    window._ojs.runtime.interpretFromScriptTags();
+    </script>
+    
+
+    <script>
+
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+
+      // slide changes (different for each slide format).
+
+      (function () {
+
+        // dispatch for htmlwidgets
+
+        function fireSlideEnter() {
+
+          const event = window.document.createEvent("Event");
+
+          event.initEvent("slideenter", true, true);
+
+          window.document.dispatchEvent(event);
+
+        }
+
+    
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+
+          fireSlideEnter();
+
+    
+
+          // dispatch for shiny
+
+          if (window.jQuery) {
+
+            if (previousSlide) {
+
+              window.jQuery(previousSlide).trigger("hidden");
+
+            }
+
+            if (currentSlide) {
+
+              window.jQuery(currentSlide).trigger("shown");
+
+            }
+
+          }
+
+        }
+
+    
+
+        // hookup for slidy
+
+        if (window.w3c_slidy) {
+
+          window.w3c_slidy.add_observer(function (slide_num) {
+
+            // slide_num starts at position 1
+
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+
+          });
+
+        }
+
+    
+
+      })();
+
+    </script>
+
+    
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
