@@ -626,7 +626,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoibWVhc3VyZW1lbnQubW9kZWwg
 <li><strong>Adequate</strong>: CFI and TLI above .90; RMSEA and SRMR below .10</li>
 </ul>
 <aside class="notes">
-<p><code>=~</code> reads “is measured by”; 1* fixes the first loading so the latent variable takes that item’s scale. Checked: chi-square(84) = 189.84, p &lt; .001; CFI = .922, TLI = .902, RMSEA = .092 (90% CI .075 to .109), SRMR = .076. In RStudio: summary(measurement.model.fit, fit.measures = TRUE, standardized = TRUE).</p>
+<p><code>=~</code> reads “is measured by”; 1* fixes the first loading so the latent variable takes that item’s scale. Checked: chi-square(84) = 189.84, p &lt; .001; CFI = .922, TLI = .902, RMSEA = .092 (90% CI .0746 to .1094), SRMR = .076. In RStudio: summary(measurement.model.fit, fit.measures = TRUE, standardized = TRUE).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -857,12 +857,12 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImZpZy1oZWlnaHQiOjR9LCJjb2RlIjoic2Vt
 <ul>
 <li>Four inter-correlated latent variables; loadings significant, <strong>.39 to .97</strong></li>
 <li>Composite reliability <strong>.96, .71, .75, .69</strong></li>
-<li>Acceptable fit: χ²(84) = 189.84, <em>p</em> &lt; .05; CFI = .92; TLI = .90; SRMR = .08; RMSEA = .09 (90% CI .08, .11)</li>
+<li>Acceptable fit: χ²(84) = 189.84, <em>p</em> &lt; .05; CFI = .92; TLI = .90; SRMR = .08; RMSEA = .09 (90% CI .07, .11)</li>
 <li>Error-free correlations positive, <strong>small to large</strong>; all significant except regard with strivings (<em>r</em> = .13, <em>p</em> = .17)</li>
 </ul>
 <aside class="notes">
 <p>Full version: “The measurement model consisted of four inter-correlated latent variables. The five mother and five father conditional regard items were combined and used as the measured variables for the parental conditional regard factor (five indicators). Items were also used as the measured variables for the competence contingent self-worth factor (five indicators). For the perfectionism dimensions, subscales were used as measured variables for perfectionistic strivings (two indicators; self-oriented perfectionism and personal standards) and perfectionistic concerns (three indicators; socially prescribed perfectionism, doubts about actions, and concern over mistakes). All standardised factor loadings for the measured variables on their latent factors were significant (parental conditional regard β range = .85 to .97; competence contingent self-worth β range = .39 to .78; perfectionistic strivings β range = .70 &amp; .85; perfectionistic concerns β range = .43 to .87).” Effect sizes: small ≥ .10, moderate ≥ .30, large ≥ .50 (Cohen, 1988).</p>
-<p>Corrections (from v2): the notebook gave regard ρ = .92, concerns .71, SRMR .07, RMSEA CI .06 to .09, and said all correlations were significant and moderate to large. Also: the write-up says every factor had acceptable reliability, but concerns is .69, a shade under the .70 rule.</p>
+<p>Corrections (from v2): the notebook gave regard ρ = .92, concerns .71, SRMR .07, RMSEA CI .06 to .09 (v2 changes this to .08 to .11, but the lower limit is .0746, so .07), and said all correlations were significant and moderate to large. Also: the write-up says every factor had acceptable reliability, but concerns is .69, a shade under the .70 rule.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1075,7 +1075,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicGUgPC0gcGFyYW1ldGVyZXN0
 <li>All four paths <strong>positive</strong>; no interval includes <strong>zero</strong></li>
 </ul>
 <aside class="notes">
-<p>Checked: a: b = .12, β = .22, 95% CI .03 to .23. b1: b = .57, β = .56, CI .28 to 1.14. b2: b = .81, β = .63, CI .37 to 1.63. Direct path to concerns: b = .23, β = .34 (.335), CI .11 to .42. The intervals are for the unstandardised b. Run the full parameterestimates() output in RStudio to see every row.</p>
+<p>Checked: a: b = .12, β = .22, 95% CI .03 to .23. b1: b = .57, β = .56, CI .28 to 1.14. b2: b = .81, β = .63, CI .37 to 1.63. Direct path to concerns: b = .23, β = .33 (.3347), CI .11 to .42. The intervals are for the unstandardised b. Run the full parameterestimates() output in RStudio to see every row.</p>
 <p>Correction (from v2): the notebook’s intervals (a .04 to .22; b1 .22 to 1.26; b2 .34 to 1.98; direct .08 to .43) came from an earlier unseeded run.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1129,10 +1129,10 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoicjIgPC0gbGF2SW5zcGVjdChz
 </script>
 </div>
 <ul>
-<li><strong>5%</strong> of self-worth, <strong>31%</strong> of strivings, <strong>61%</strong> of concerns</li>
+<li><strong>5%</strong> of self-worth, <strong>31%</strong> of strivings, <strong>60%</strong> of concerns</li>
 </ul>
 <aside class="notes">
-<p>lavInspect(…, “rsquare”) also returns the R-squared of every indicator; the slide keeps the three latent outcomes. Correction (from v2): the notebook says 32% for strivings; it is 31% (.314).</p>
+<p>lavInspect(…, “rsquare”) also returns the R-squared of every indicator; the slide keeps the three latent outcomes. Correction (from v2): the notebook says 32% for strivings; it is 31% (.314). Correction to the notebook and v2: concerns is 60% (.6049), not 61%.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1162,7 +1162,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImZpZy1oZWlnaHQiOjR9LCJjb2RlIjoic2Vt
 <section id="a-tidier-figure" class="slide level2">
 <h2>A tidier figure</h2>
 
-<img data-src="images/pb4a7-at10-latent-sem-results.png" style="width:100.0%" alt="Final model: regard to self-worth .12 [.03, .23]; self-worth to strivings .57 [.26, 1.09] and to concerns .81 [.35, 1.60]; regard to concerns .23 [.09, .43]. R-squared .05, .31 and .61." class="r-stretch"><p>Unstandardised paths with 95% bootstrap intervals (<strong>5,000</strong> resamples)</p>
+<img data-src="images/pb4a7-at10-latent-sem-results.png" style="width:100.0%" alt="Final model: regard to self-worth .12 [.03, .23]; self-worth to strivings .57 [.26, 1.09] and to concerns .81 [.35, 1.60]; regard to concerns .23 [.09, .43]. R-squared .05, .31 and .60." class="r-stretch"><p>Unstandardised paths with 95% bootstrap intervals (<strong>5,000</strong> resamples)</p>
 <aside class="notes">
 <p>Redrawn for the deck (decks/R/pb4a7-at10-results-figure.R). The notebook’s figure (kept in v2) shows intervals of .04 to .22, .22 to 1.23, .34 to 1.98 and .08 to .43 and R-squared .32 for strivings, none of which match the data with the seeded run.</p>
 <style type="text/css">
@@ -1184,7 +1184,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImZpZy1oZWlnaHQiOjR9LCJjb2RlIjoic2Vt
 <li>Regard predicted self-worth (<em>b</em> = .12, β = .22, 95% CI .03, .23)</li>
 <li>Self-worth predicted strivings (<em>b</em> = .57, β = .56, CI .26, 1.09) and concerns (<em>b</em> = .81, β = .63, CI .35, 1.60)</li>
 <li>Direct path to concerns (<em>b</em> = .23, β = .33, CI .09, .43)</li>
-<li><em>R</em>²: <strong>5%</strong>, <strong>31%</strong>, <strong>61%</strong></li>
+<li><em>R</em>²: <strong>5%</strong>, <strong>31%</strong>, <strong>60%</strong></li>
 </ul>
 <aside class="notes">
 <p>Intervals from 5,000 bootstrap resamples with set.seed(2026), as you would use in your own work; the 100-resample output on the earlier slides gives similar values. Re-run and confirmed: .029 to .227, .256 to 1.087, .348 to 1.599, .091 to .432. With 5,000 resamples lavaan reports 282 nonadmissible and 2 failed runs. TLI is .904.</p>
