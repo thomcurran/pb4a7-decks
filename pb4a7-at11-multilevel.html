@@ -687,11 +687,18 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImZpZy1oZWlnaHQiOjIuNiwiZmlnLXdpZHRo
           display:block!important;
       }</style></aside>
 </section>
-<section id="the-trajectory-model" class="slide level2">
+<section id="the-trajectory-model" class="slide level2 smaller">
 <h2>The trajectory model</h2>
-<p>Level 1 (day <span class="math inline">\(t\)</span>, person <span class="math inline">\(i\)</span>): <span class="math display">\[\text{stress}_{ti} = a_i + B_i\,\text{day}_{ti} + e_{ti}\]</span></p>
-<p>Level 2: <span class="math inline">\(a_i = M_a + B_a\,\text{neurotic}_i + W_{ai}\)</span> and <span class="math inline">\(B_i = M_B + B_B\,\text{neurotic}_i + W_{Bi}\)</span></p>
-<p><strong>Cross-level interaction</strong>: <span class="math inline">\(B_B\)</span>, does the effect of day (level 1) depend on neuroticism (level 2)?</p>
+<p><strong>Level 1</strong> (day <span class="math inline">\(t\)</span>, person <span class="math inline">\(i\)</span>): each person has their own line <span class="math display">\[\text{stress}_{ti} = a_i + B_i\,\text{day}_{ti} + e_{ti}\]</span></p>
+<ul>
+<li><span class="math inline">\(a_i\)</span>: person <span class="math inline">\(i\)</span>’s stress on day 0; <span class="math inline">\(B_i\)</span>: their <strong>trajectory</strong> (change per day); <span class="math inline">\(e_{ti}\)</span>: day-to-day noise</li>
+</ul>
+<p><strong>Level 2</strong>: neuroticism explains why people’s lines differ <span class="math display">\[a_i = M_a + B_a\,\text{neurotic}_i + W_{ai} \qquad B_i = M_B + B_B\,\text{neurotic}_i + W_{Bi}\]</span></p>
+<ul>
+<li><span class="math inline">\(M_a\)</span>, <span class="math inline">\(M_B\)</span>: the <strong>average</strong> intercept and slope; <span class="math inline">\(W_{ai}\)</span>, <span class="math inline">\(W_{Bi}\)</span>: person <span class="math inline">\(i\)</span>’s deviation from the prediction (the <strong>random effects</strong>)</li>
+<li><span class="math inline">\(B_a\)</span>: do more neurotic people <strong>start</strong> higher? <span class="math inline">\(B_B\)</span>: do they <strong>change</strong> faster?</li>
+</ul>
+<p><strong>Cross-level interaction</strong>: <span class="math inline">\(B_B\)</span>, does the effect of day (level 1) depend on neuroticism (level 2)? In <code>lmer()</code>: <code>day * neurotic_gmc</code> gives the fixed terms, <code>(1 + day | id)</code> the random ones.</p>
 <aside class="notes">
 <p>a_i is person i’s stress on the first day; B_i their stress trajectory; e_ti the day-level error. At level 2, Ma and MB are the average intercept and trajectory; Ba asks whether more neurotic people start the diary with more stress; BB asks whether more neurotic people have steeper trajectories; Wai and WBi are what neuroticism leaves unexplained. Combined: stress_ti = Ma + (MB + WBi) day_ti + Ba neurotic_i + BB (day_ti x neurotic_i) + Wai + e_ti. The difference from the school model: the hypothesis is about how a level-1 slope depends on a level-2 variable, so the focal test is the cross-level interaction. Hypothesis (Tom): from personality theory, neurotic people should show steeper increases in stress across the diary. Why not the GLM: the trajectories are nested within people, and the hypothesis is precisely that they differ between people.</p>
 <style type="text/css">
